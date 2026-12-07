@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustración de ejemplo">
+  <defs>
+    <linearGradient id="bg-canela2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE7CC"/><stop offset="1" stop-color="#FFB98A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-canela2)"/>
+  <circle cx="150" cy="120" r="170" fill="#fff" opacity="0.28"/>
+  <circle cx="700" cy="520" r="120" fill="#fff" opacity="0.2"/>
+  
+  <g transform="translate(120 500) scale(0.8)" fill="#C2410C" opacity="0.3">
+    <ellipse cx="0" cy="14" rx="22" ry="18"/>
+    <ellipse cx="-26" cy="-8" rx="9" ry="12"/>
+    <ellipse cx="-9" cy="-24" rx="9" ry="13"/>
+    <ellipse cx="9" cy="-24" rx="9" ry="13"/>
+    <ellipse cx="26" cy="-8" rx="9" ry="12"/>
+  </g>
+  <g transform="translate(690 90) scale(0.9)" fill="#C2410C" opacity="0.35">
+    <ellipse cx="0" cy="14" rx="22" ry="18"/>
+    <ellipse cx="-26" cy="-8" rx="9" ry="12"/>
+    <ellipse cx="-9" cy="-24" rx="9" ry="13"/>
+    <ellipse cx="9" cy="-24" rx="9" ry="13"/>
+    <ellipse cx="26" cy="-8" rx="9" ry="12"/>
+  </g>
+  <g transform="translate(80 160) scale(0.6)" fill="#C2410C" opacity="0.25">
+    <ellipse cx="0" cy="14" rx="22" ry="18"/>
+    <ellipse cx="-26" cy="-8" rx="9" ry="12"/>
+    <ellipse cx="-9" cy="-24" rx="9" ry="13"/>
+    <ellipse cx="9" cy="-24" rx="9" ry="13"/>
+    <ellipse cx="26" cy="-8" rx="9" ry="12"/>
+  </g>
+  
+  <g transform="translate(0 0) rotate(-6 360 285) translate(360 285) scale(1.02) translate(-360 -285)">
+    <ellipse cx="360" cy="500" rx="215" ry="120" fill="#D9904B"/>
+    <path d="M 298 403 Q 360 453 422 403 L 430 435 Q 360 480 290 435 Z" fill="#C2410C"/>
+    
+    <ellipse cx="232" cy="280" rx="52" ry="108" fill="#A8622A" transform="rotate(14 232 280)"/>
+    <ellipse cx="488" cy="280" rx="52" ry="108" fill="#A8622A" transform="rotate(-14 488 280)"/>
+    <ellipse cx="360" cy="285" rx="150" ry="135" fill="#D9904B"/>
+    
+    <ellipse cx="360" cy="343" rx="82" ry="62" fill="#F4D3A6"/>
+    <circle cx="304" cy="263" r="17" fill="#2B1A12"/>
+    <circle cx="416" cy="263" r="17" fill="#2B1A12"/>
+    <circle cx="309" cy="257" r="6" fill="#fff"/>
+    <circle cx="421" cy="257" r="6" fill="#fff"/>
+    <ellipse cx="360" cy="313" rx="30" ry="21" fill="#2B1A12"/>
+    <ellipse cx="352" cy="306" rx="9" ry="5" fill="#fff" opacity="0.35"/>
+    
+    <path d="M 360 333 L 360 351 M 318 351 Q 339 377 360 351 Q 381 377 402 351" fill="none" stroke="#2B1A12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  
+  <g transform="translate(620 470) rotate(-18)" fill="#FFFDF7" stroke="#D9C9AE" stroke-width="3">
+    <rect x="-55" y="-10" width="110" height="20" rx="8"/>
+    <circle cx="-58" cy="-12" r="15"/><circle cx="-58" cy="12" r="15"/>
+    <circle cx="58" cy="-12" r="15"/><circle cx="58" cy="12" r="15"/>
+  </g>
+  <g>
+    <rect x="258" y="548" width="284" height="34" rx="17" fill="#3B2418" opacity="0.78"/>
+    <text x="400" y="571" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5" fill="#FFF7EC">FOTO DE EJEMPLO</text>
+  </g>
+</svg>

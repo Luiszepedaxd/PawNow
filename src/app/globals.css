@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+ * Paleta cálida de PawNow.
+ * Contrastes (AA) verificados:
+ *  - texto café-900 / café-600 sobre crema: > 7:1
+ *  - texto blanco sobre brand-600 (#c2410c): 5.2:1
+ *  - texto brand-600 sobre crema-50: 4.9:1
+ */
+@theme {
+  --color-cream-50: #fffaf2;
+  --color-cream-100: #fff3e1;
+  --color-cream-200: #fbe4c5;
+  --color-cream-300: #f3d1a6;
+
+  --color-brand-100: #ffedd5;
+  --color-brand-500: #ea580c;
+  --color-brand-600: #c2410c;
+  --color-brand-700: #9a3412;
+
+  --color-coral-300: #ffb199;
+  --color-coral-400: #ff8a68;
+  --color-coral-500: #f97352;
+
+  --color-cafe-900: #3b2418;
+  --color-cafe-800: #4d3123;
+  --color-cafe-700: #5c3d2e;
+  --color-cafe-600: #6b4a3a;
+  --color-cafe-200: #e6d3bd;
+
+  --font-sans: "Nunito Variable", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Fredoka Variable", "Nunito Variable", ui-rounded, system-ui,
+    sans-serif;
+
+  --shadow-soft: 0 10px 30px -12px rgb(122 58 20 / 0.28);
+  --shadow-lift: 0 22px 44px -18px rgb(122 58 20 / 0.38);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-cafe-900);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+  }
+
+  /* Foco siempre visible (teclado). */
+  :focus-visible {
+    outline: 3px solid var(--color-cafe-900);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  /* Sobre fondos oscuros el foco se invierte. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-cream-100);
+  }
+
+  ::selection {
+    background: var(--color-coral-300);
+    color: var(--color-cafe-900);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
