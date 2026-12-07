@@ -15,7 +15,7 @@ const STEPS = [
   },
   {
     title: "Ves todo lo que pasa",
-    text: "Facturas, avances y, con suerte, el final feliz: su adopción.",
+    text: "Ves facturas, avances y cuando encuentra familia.",
     Icon: ChartIcon,
   },
 ];
@@ -38,7 +38,7 @@ export function WhatIsPawNow() {
         <SectionHeading
           id="que-es-title"
           eyebrow="¿Qué es PawNow?"
-          title="Apadrina lomitos rescatados y sabe qué pasó con ellos"
+          title="Apadrina lomitos rescatados y sigue su recuperación paso a paso."
           description="Apadrinas a un lomito rescatado y pagas con CoDi. La rescatista recibe el dinero y comprueba cada peso con facturas de veterinarias certificadas."
         />
       </Reveal>

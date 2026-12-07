@@ -133,7 +133,7 @@ export default async function RescuerPage({ params }: PageProps) {
           <Reveal>
             <SectionHeading
               id="rescates-completados"
-              eyebrow="Finales felices"
+              eyebrow="Ya tienen familia"
               title="Rescates completados"
               description="Lomitos que juntaron su meta gracias a sus padrinos y hoy tienen familia."
             />
