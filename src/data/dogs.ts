@@ -30,15 +30,15 @@ export const dogs: Dog[] = [
     ],
     photos: [
       {
-        src: "/dogs/canela-1.webp",
+        src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/canela-1.webp",
         alt: "Canela, una perrita criolla color canela con orejas caídas, sentada en una banqueta y sonriendo con la lengüita de fuera.",
       },
       {
-        src: "/dogs/canela-2.webp",
+        src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/canela-2.webp",
         alt: "Canela recostada en el sillón sobre una cobija de colores, con un huesito de juguete rojo entre las patas.",
       },
       {
-        src: "/dogs/canela-3.webp",
+        src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/canela-3.webp",
         alt: "Canela de pie en un patio con macetas y papel picado, mirando atenta a la cámara.",
       },
     ],
@@ -67,15 +67,15 @@ export const dogs: Dog[] = [
     ],
     photos: [
       {
-        src: "/dogs/don-frijol-1.webp",
+        src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/don-frijol-1.webp",
         alt: "Don Frijol, un perro grande de pelaje café oscuro con el hocico canoso, descansando en el pasto de un parque.",
       },
       {
-        src: "/dogs/don-frijol-2.webp",
+        src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/don-frijol-2.webp",
         alt: "Don Frijol dormido sobre una cobija de colores en un patio soleado de mosaico.",
       },
       {
-        src: "/dogs/don-frijol-3.webp",
+        src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/don-frijol-3.webp",
         alt: "Don Frijol sentado como todo un caballero en un camino de tierra del parque, con luz dorada de la tarde.",
       },
     ],
@@ -104,15 +104,15 @@ export const dogs: Dog[] = [
     ],
     photos: [
       {
-        src: "/dogs/tlacoyo-1.webp",
+        src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/tlacoyo-1.webp",
         alt: "Tlacoyo, un cachorro color crema con una mancha café en un ojo, sentado en una camita de mimbre.",
       },
       {
-        src: "/dogs/tlacoyo-2.webp",
+        src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/tlacoyo-2.webp",
         alt: "Tlacoyo jugando en el pasto, con las patitas de enfrente estiradas hacia una cuerda de colores.",
       },
       {
-        src: "/dogs/tlacoyo-3.webp",
+        src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/tlacoyo-3.webp",
         alt: "Tlacoyo dormido hecho bolita dentro de una caja de cartón.",
       },
     ],
