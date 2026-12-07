@@ -43,6 +43,8 @@ export function DogProfile({ dog }: DogProfileProps) {
   };
 
   const openModal = () => setModalOpen(true);
+  // Meta cumplida: ya no se reciben donativos (el API también lo rechaza).
+  const closed = progress.goalReached;
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-10 pt-6 md:pt-10">
@@ -91,18 +93,21 @@ export function DogProfile({ dog }: DogProfileProps) {
                 />
               </div>
 
-              {progress.goalReached ? (
+              {closed ? (
                 <p className="mt-4 rounded-2xl bg-brand-100 p-3 text-center font-extrabold text-brand-700">
                   ¡Meta cumplida! Gracias, padrinos 🐾
+                  {dog.outcome ? <span className="block font-bold">{dog.outcome}</span> : null}
                 </p>
-              ) : null}
-
-              <div className="mt-6 hidden md:block">
-                <DonateButton enabled={flow.isAvailable} onClick={openModal} />
-              </div>
-              <p className="mt-3 hidden text-center text-sm text-cafe-600 md:block">
-                Dona con CoDi desde tu celular. Sin comisión.
-              </p>
+              ) : (
+                <>
+                  <div className="mt-6 hidden md:block">
+                    <DonateButton enabled={flow.isAvailable} onClick={openModal} />
+                  </div>
+                  <p className="mt-3 hidden text-center text-sm text-cafe-600 md:block">
+                    Dona con CoDi desde tu celular. Sin comisión.
+                  </p>
+                </>
+              )}
             </div>
           </Reveal>
         </aside>
@@ -128,20 +133,24 @@ export function DogProfile({ dog }: DogProfileProps) {
       </div>
 
       {/* Barra fija para donar con el pulgar en el celular */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-cafe-900/10 bg-cream-50/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-        <div className="mx-auto flex max-w-md items-center gap-3">
-          <p className="shrink-0 text-sm font-bold leading-tight text-cafe-700">
-            <span className="block font-display text-lg font-semibold text-cafe-900">
-              {progress.percent}%
-            </span>
-            de la meta
-          </p>
-          <DonateButton enabled={flow.isAvailable} onClick={openModal} />
+      {closed ? null : (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-cafe-900/10 bg-cream-50/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+          <div className="mx-auto flex max-w-md items-center gap-3">
+            <p className="shrink-0 text-sm font-bold leading-tight text-cafe-700">
+              <span className="block font-display text-lg font-semibold text-cafe-900">
+                {progress.percent}%
+              </span>
+              de la meta
+            </p>
+            <DonateButton enabled={flow.isAvailable} onClick={openModal} />
+          </div>
         </div>
-      </div>
-      <div aria-hidden className="h-20 md:hidden" />
+      )}
+      {closed ? null : <div aria-hidden className="h-20 md:hidden" />}
 
-      <DonateModal open={modalOpen} dog={dog} flow={flow} onClose={closeModal} />
+      {closed ? null : (
+        <DonateModal open={modalOpen} dog={dog} flow={flow} onClose={closeModal} />
+      )}
     </div>
   );
 }

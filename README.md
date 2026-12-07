@@ -54,7 +54,7 @@ Lo demás que puedes editar:
 
 | Qué | Dónde |
 | --- | --- |
-| Sección "Sobre la rescatista" (texto y foto) | `src/data/rescuer.ts` (foto en Supabase Storage, bucket `dogs`) |
+| Sección "Sobre la rescatista" (texto y foto) | `src/data/rescuers.ts` (foto en Supabase Storage, bucket `dogs`) |
 | Transparencia (en qué se usó el dinero) | `src/data/transparency.ts` |
 | Aviso legal del footer y textos del sitio | `src/lib/site.ts` |
 | Colores y tipografías | `src/app/globals.css` (bloque `@theme`) |
@@ -135,7 +135,7 @@ src/
 │  ├─ layout/ ui/        Header, Footer, ProgressBar, Reveal, botones…
 ├─ hooks/                useDonation, usePaymentStatus, useDogProgress, useDonationForm, useFocusTrap
 ├─ services/donations.ts Interfaz DonationService + implementación HttpDonationService
-├─ data/                 dogs.ts, rescuer.ts, transparency.ts
+├─ data/                 dogs.ts, rescuers.ts, transparency.ts
 ├─ lib/                  Formato, validaciones, progreso, URLs seguras + servidor: supabase.ts, pey.ts, pey-webhook.ts, donations-server.ts, dogs-live.ts
 └─ types/                Tipos compartidos
 ```

@@ -20,6 +20,11 @@ export function DogCard({ dog }: DogCardProps) {
       className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-soft ring-1 ring-cafe-900/10 transition-shadow hover:shadow-lift has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-cafe-900"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-cream-200">
+        {dog.completed ? (
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-brand-600 px-3 py-1 text-sm font-extrabold text-white shadow-soft">
+            Meta cumplida ✓
+          </span>
+        ) : null}
         <DogImage
           photo={dog.photos[0]}
           sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
@@ -59,7 +64,7 @@ export function DogCard({ dog }: DogCardProps) {
             {formatSponsorCount(dog.sponsors.length)}
           </span>
           <span className="inline-flex items-center gap-1.5 font-extrabold text-brand-600 group-hover:text-brand-700">
-            Apadrinar
+            {dog.completed ? "Ver su historia" : "Apadrinar"}
             <ArrowRightIcon
               width={20}
               height={20}

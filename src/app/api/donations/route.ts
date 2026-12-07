@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { MAX_AMOUNT_MXN, MIN_AMOUNT_MXN, normalizeSponsorName } from "@/lib/donation-rules";
 import { QR_EXPIRATION_SECONDS, createCodiQr } from "@/lib/pey";
+import { isGoalReached } from "@/lib/progress";
 import { sb, supabaseConfigured } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -36,6 +37,13 @@ export async function POST(request: Request) {
       `dogs?select=id,name&slug=eq.${slug}&is_active=eq.true`,
     );
     if (!dog) return fail(404, "Lomito no encontrado.");
+
+    const [progress] = await sb<{ raised: number; goal_amount: number }[]>(
+      `dog_progress?select=raised,goal_amount&id=eq.${dog.id}`,
+    );
+    if (progress && isGoalReached(Number(progress.raised), Number(progress.goal_amount))) {
+      return fail(409, "Este lomito ya cumplió su meta.");
+    }
 
     const [donation] = await sb<{ id: string }[]>("donations", {
       method: "POST",

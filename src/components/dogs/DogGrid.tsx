@@ -20,7 +20,7 @@ export function DogGrid({ dogs }: DogGridProps) {
             id="lomitos-title"
             eyebrow="Los lomitos"
             title="¿A quién le echamos la mano (y la pata)?"
-            description="Cada lomito tiene una meta concreta. Mira cuánto le falta y apadrínalo desde $20."
+            description="Cada lomito tiene una meta concreta. Mira cuánto le falta y apadrínalo desde $1."
           />
         </Reveal>
 
@@ -29,9 +29,13 @@ export function DogGrid({ dogs }: DogGridProps) {
             Estamos preparando a los primeros lomitos. ¡Vuelve muy pronto!
           </p>
         ) : (
-          <ul className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          // Celular: carrusel horizontal con scroll-snap nativo (asoma la siguiente tarjeta); md+: cuadrícula.
+          <ul
+            aria-label="Lomitos"
+            className="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-4 pt-2 md:mx-0 md:grid md:grid-cols-2 md:gap-7 md:overflow-visible md:px-0 lg:grid-cols-3"
+          >
             {dogs.map((dog, index) => (
-              <li key={dog.slug}>
+              <li key={dog.slug} className="w-[82vw] shrink-0 snap-start md:w-auto">
                 <Reveal delay={index * 0.1} className="h-full">
                   <DogCard dog={dog} />
                 </Reveal>

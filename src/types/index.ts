@@ -47,6 +47,12 @@ export interface Dog {
   /** Lo que lleva recaudado hoy, en pesos. */
   raisedMxn: number;
   sponsors: Sponsor[];
+  /** Slug de la rescatista que lo cuida (src/data/rescuers.ts). */
+  rescuerSlug: string;
+  /** true = rescate completado: su meta ya se juntó (no recibe más donativos). */
+  completed?: boolean;
+  /** Desenlace para rescates completados, ej. "Ya tiene familia". */
+  outcome?: string;
 }
 
 /* ---------------------------- Donaciones ---------------------------- */
@@ -96,6 +102,9 @@ export interface TransparencyEntry {
 }
 
 export interface RescuerProfile {
+  /** Se usa en la URL: /rescatistas/[slug]. */
+  slug: string;
+  city?: string;
   name: string;
   headline: string;
   paragraphs: string[];

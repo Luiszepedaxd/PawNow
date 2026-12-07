@@ -4,7 +4,7 @@ import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { Transparency } from "@/components/home/Transparency";
 import { WhyCodi } from "@/components/home/WhyCodi";
-import { rescuer } from "@/data/rescuer";
+import { rescuerOfTheMonth } from "@/data/rescuers";
 import { transparency } from "@/data/transparency";
 import { getDogsLive } from "@/lib/dogs-live";
 import { buildTransparencyRows, sumEntries } from "@/lib/transparency";
@@ -14,16 +14,18 @@ export const revalidate = 30;
 
 export default async function HomePage() {
   const dogs = await getDogsLive();
-  const featured = dogs[0];
+  // El inicio solo muestra lomitos que siguen juntando su meta.
+  const activeDogs = dogs.filter((dog) => !dog.completed);
+  const featured = activeDogs[0];
   const rows = buildTransparencyRows(transparency.entries, dogs);
 
   return (
     <>
       {featured ? <Hero featured={featured} /> : null}
       <HowItWorks />
-      <DogGrid dogs={dogs} />
+      <DogGrid dogs={activeDogs} />
       <WhyCodi />
-      <AboutRescuer rescuer={rescuer} />
+      <AboutRescuer rescuer={rescuerOfTheMonth} />
       <Transparency
         rows={rows}
         totalMxn={sumEntries(transparency.entries)}
