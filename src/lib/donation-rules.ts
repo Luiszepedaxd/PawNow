@@ -4,7 +4,7 @@ import { formatMxn } from "@/lib/format";
 export const PRESET_AMOUNTS = [20, 50, 100] as const;
 
 /** Límites del monto libre. Ajústalos a los que acepte tu backend/banco. */
-export const MIN_AMOUNT_MXN = 10;
+export const MIN_AMOUNT_MXN = 1;
 export const MAX_AMOUNT_MXN = 10_000;
 
 export const SPONSOR_NAME_MAX_LENGTH = 40;

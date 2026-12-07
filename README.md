@@ -74,7 +74,7 @@ Navegador ──POST /api/donations──▶ Next.js ──POST /codi/qr──�
         (cada 3 s)                 marca "paid" (idempotente) y suma a la meta
 ```
 
-- `POST /api/donations` `{ dogSlug, amount, sponsorName? }` valida (monto entero de $10 a $10,000), guarda la donación como `pending`, crea un **QR CoDi** en pey (vigencia 15 min) y regresa `{ id, status, qrImageUrl, expiresAt }`.
+- `POST /api/donations` `{ dogSlug, amount, sponsorName? }` valida (monto entero de $1 a $10,000), guarda la donación como `pending`, crea un **QR CoDi** en pey (vigencia 15 min) y regresa `{ id, status, qrImageUrl, expiresAt }`.
 - `GET /api/donations/{id}` regresa `{ id, status, amount, expiresAt }` (`pending | paid | expired | failed`). Nunca devuelve llaves. Como respaldo del webhook, de vez en cuando consulta a pey si el QR ya se pagó. `expired` se calcula por vigencia del QR (pey no tiene ese estatus).
 - `POST /api/webhooks/pey` verifica la firma ([Standard Webhooks](https://docs.pey.mx/docs/webhooks/introduction/)) y, con el evento `codi.qr.payment_received`, marca la donación como `paid`. Es idempotente (`pey_transaction_id` es único). Si alguien paga **otra vez** el mismo QR (pey lo permite), se registra como un donativo pagado adicional.
 - **El pago nunca se simula**: `paid` solo sale del webhook de pey (o de su API de transacciones).
@@ -91,7 +91,7 @@ Navegador ──POST /api/donations──▶ Next.js ──POST /codi/qr──�
 
 ### 2. pey
 
-1. En [portal.pey.mx](https://portal.pey.mx) → **Desarrollador** crea la API key (`PEY_API_KEY`) ligada a tu cuenta CoDi. Registrar una cuenta bancaria CoDi tarda ~5 días hábiles; la cuenta de pruebas de pey (CLABE `012180015826225713`) se activa al instante. **No hay sandbox**: las pruebas son cobros reales; usa el monto mínimo del sitio ($10, `src/lib/donation-rules.ts`) hacia tu propia cuenta.
+1. En [portal.pey.mx](https://portal.pey.mx) → **Desarrollador** crea la API key (`PEY_API_KEY`) ligada a tu cuenta CoDi. Registrar una cuenta bancaria CoDi tarda ~5 días hábiles; la cuenta de pruebas de pey (CLABE `012180015826225713`) se activa al instante. **No hay sandbox**: las pruebas son cobros reales; usa el monto mínimo del sitio ($1, `src/lib/donation-rules.ts`) hacia tu propia cuenta.
 2. Despliega primero (paso 3) y luego registra el webhook: portal pey → **Desarrollador** → engrane de tu API key → URL del webhook **`https://www.pawnow.org/api/webhooks/pey`** → **Crear Webhook**. El portal muestra el secreto (`whsec_…`): ese es `PEY_WEBHOOK_SECRET`. Solo se permite un webhook por API key. En el engrane → **Webhook Logs** ves cada entrega y la respuesta.
 
 ### 3. Vercel (Settings → Environment Variables)

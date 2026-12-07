@@ -24,22 +24,22 @@ export const dogs: Dog[] = [
     sizeLabel: "Mediana",
     tagline: "Experta en poner ojitos cuando suena una bolsa de croquetas.",
     story: [
-      "Canela apareció una tarde de lluvia afuera de una panadería, con cara de «¿me regalas un bolillo?». Desde entonces se ganó a todo el barrio… y a la rescatista, que ya no la dejó ir.",
+      "Canela apareció una tarde de lluvia afuera de una panadería, empapadita y con cara de «¿me regalas un bolillo?». Desde entonces se ganó a todo el barrio… y a la rescatista, que ya no la dejó ir.",
       "Es cariñosa, un poquito dramática y campeona mundial de mover la cola. Le encanta dormir en el sillón (aunque tiene su camita) y perseguir su propia sombra por el patio.",
       "Para que diciembre no se le complique, su meta es juntar las croquetas del mes. Con $800 come bien, feliz y sin hacer berrinche.",
     ],
     photos: [
       {
-        src: "/dogs/canela-1.svg",
-        alt: "Ilustración de ejemplo de Canela, una perrita color canela con orejas caídas y lengüita de fuera.",
+        src: "/dogs/canela-1.webp",
+        alt: "Canela, una perrita criolla color canela con orejas caídas, sentada en una banqueta y sonriendo con la lengüita de fuera.",
       },
       {
-        src: "/dogs/canela-2.svg",
-        alt: "Ilustración de ejemplo de Canela con un huesito de juguete.",
+        src: "/dogs/canela-2.webp",
+        alt: "Canela recostada en el sillón sobre una cobija de colores, con un huesito de juguete rojo entre las patas.",
       },
       {
-        src: "/dogs/canela-3.svg",
-        alt: "Ilustración de ejemplo de Canela con las orejas levantadas, atenta.",
+        src: "/dogs/canela-3.webp",
+        alt: "Canela de pie en un patio con macetas y papel picado, mirando atenta a la cámara.",
       },
     ],
     goal: { title: "Croquetas de diciembre", amountMxn: 800 },
@@ -63,20 +63,20 @@ export const dogs: Dog[] = [
     story: [
       "Don Frijol llegó con una patita lastimada y la dignidad intacta. Camina como si fuera el dueño de la colonia y, la verdad, nadie le discute.",
       "Es tranquilo, sabio y fan de las siestas al sol. Eso sí: ya es un lomito de edad y su patita necesita una cirugía para que vuelva a caminar sin dolor.",
-      "Su meta es cubrir esa cirugía. Cada aportación lo acerca a volver a pasear por el parque con su paso de caballero.",
+      "Su meta es cubrir esa cirugía. Cada aportación lo acerca a volver a pasear por el parque, despacito pero con su paso de caballero.",
     ],
     photos: [
       {
-        src: "/dogs/don-frijol-1.svg",
-        alt: "Ilustración de ejemplo de Don Frijol, un perro grande de pelaje café oscuro con cara serena.",
+        src: "/dogs/don-frijol-1.webp",
+        alt: "Don Frijol, un perro grande de pelaje café oscuro con el hocico canoso, descansando en el pasto de un parque.",
       },
       {
-        src: "/dogs/don-frijol-2.svg",
-        alt: "Ilustración de ejemplo de Don Frijol descansando con un huesito.",
+        src: "/dogs/don-frijol-2.webp",
+        alt: "Don Frijol dormido sobre una cobija de colores en un patio soleado de mosaico.",
       },
       {
-        src: "/dogs/don-frijol-3.svg",
-        alt: "Ilustración de ejemplo de Don Frijol con las orejas hacia arriba.",
+        src: "/dogs/don-frijol-3.webp",
+        alt: "Don Frijol sentado como todo un caballero en un camino de tierra del parque, con luz dorada de la tarde.",
       },
     ],
     goal: { title: "Cirugía de su patita", amountMxn: 2500 },
@@ -98,22 +98,22 @@ export const dogs: Dog[] = [
     sizeLabel: "Chiquito (por ahora)",
     tagline: "Cachorro chaparrito, panzón y con cero sentido del espacio personal.",
     story: [
-      "Tlacoyo fue el más pequeño de una camada que llegó a la puerta de la rescatista en una caja de zapatos. Hoy ya se come los zapatos, pero eso es otro tema.",
+      "Tlacoyo fue el más chiquito de una camada que llegó a la puerta de la rescatista en una caja de zapatos. Hoy ya se come los zapatos, pero eso es otro tema.",
       "Es juguetón, tropezón y cree que todo lo que se mueve es su amigo. Duerme como bolita y despierta con la energía de mil lomitos.",
       "Para crecer sano necesita sus vacunas y su desparasitación. Con eso estará listo para correr, brincar y seguir destruyendo calcetines.",
     ],
     photos: [
       {
-        src: "/dogs/tlacoyo-1.svg",
-        alt: "Ilustración de ejemplo de Tlacoyo, un cachorro color crema con una mancha café en el ojo.",
+        src: "/dogs/tlacoyo-1.webp",
+        alt: "Tlacoyo, un cachorro color crema con una mancha café en un ojo, sentado en una camita de mimbre.",
       },
       {
-        src: "/dogs/tlacoyo-2.svg",
-        alt: "Ilustración de ejemplo de Tlacoyo jugando con un huesito.",
+        src: "/dogs/tlacoyo-2.webp",
+        alt: "Tlacoyo jugando en el pasto, con las patitas de enfrente estiradas hacia una cuerda de colores.",
       },
       {
-        src: "/dogs/tlacoyo-3.svg",
-        alt: "Ilustración de ejemplo de Tlacoyo con las orejas levantadas y mirada curiosa.",
+        src: "/dogs/tlacoyo-3.webp",
+        alt: "Tlacoyo dormido hecho bolita dentro de una caja de cartón.",
       },
     ],
     goal: { title: "Vacunas y desparasitación", amountMxn: 1200 },
