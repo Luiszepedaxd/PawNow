@@ -5,7 +5,6 @@ import { useState } from "react";
 import { DonateButton } from "@/components/donation/DonateButton";
 import { DonateModal } from "@/components/donation/DonateModal";
 import { ArrowLeftIcon } from "@/components/icons";
-import { ExampleBadge } from "@/components/ui/ExampleBadge";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Reveal } from "@/components/ui/Reveal";
 import { useDogProgress } from "@/hooks/useDogProgress";
@@ -60,7 +59,6 @@ export function DogProfile({ dog }: DogProfileProps) {
       <header className="mt-4">
         <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-cafe-600">
           {formatSex(dog.sex)} · {dog.ageLabel} · {dog.sizeLabel}
-          {dog.isExample ? <ExampleBadge label="Perfil de ejemplo" /> : null}
         </p>
         <h1 className="mt-1 text-4xl font-semibold sm:text-5xl">{dog.name}</h1>
         <p className="mt-2 max-w-2xl text-lg text-cafe-600">{dog.tagline}</p>
@@ -68,7 +66,7 @@ export function DogProfile({ dog }: DogProfileProps) {
 
       <div className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="md:col-start-1 md:row-start-1">
-          <DogGallery photos={dog.photos} isExample={dog.isExample} />
+          <DogGallery photos={dog.photos} />
         </div>
 
         <aside

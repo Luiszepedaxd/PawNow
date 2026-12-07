@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
 import { DogImage } from "@/components/ui/DogImage";
-import { ExampleBadge } from "@/components/ui/ExampleBadge";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { formatMxn, formatSex, formatSponsorCount } from "@/lib/format";
 import type { Dog } from "@/types";
@@ -26,7 +25,6 @@ export function DogCard({ dog }: DogCardProps) {
           sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        {dog.isExample ? <ExampleBadge className="absolute left-3 top-3" /> : null}
       </div>
 
       <div className="flex flex-1 flex-col p-5">

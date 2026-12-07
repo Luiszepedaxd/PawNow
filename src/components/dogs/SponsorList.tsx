@@ -1,8 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { useState } from "react";
 import { EASE_OUT } from "@/hooks/useMotionPrefs";
+import { PawIcon } from "@/components/icons";
+import { ANONYMOUS_SPONSOR_NAME } from "@/lib/donation-rules";
+import { sponsorAvatarUrl } from "@/lib/sponsor-avatar";
 import { formatMxn, formatSponsorCount } from "@/lib/format";
 import type { Sponsor } from "@/types";
 
@@ -50,12 +54,22 @@ export function SponsorList({ dogName, sponsors, highlightId }: SponsorListProps
                     : "bg-white ring-cafe-900/10"
                 }`}
               >
-                <span
-                  aria-hidden
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-coral-300 font-display text-lg font-semibold text-cafe-900"
-                >
-                  {sponsor.name.trim().charAt(0).toUpperCase() || "P"}
-                </span>
+                {sponsor.name === ANONYMOUS_SPONSOR_NAME ? (
+                  <span
+                    aria-hidden
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-coral-300 text-cafe-900"
+                  >
+                    <PawIcon width={22} height={22} />
+                  </span>
+                ) : (
+                  <Image
+                    src={sponsorAvatarUrl(sponsor.id)}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="size-10 shrink-0 rounded-full object-cover"
+                  />
+                )}
                 <span className="min-w-0 flex-1 truncate font-bold">{sponsor.name}</span>
                 <span className="font-display text-lg font-semibold text-cafe-700">
                   {formatMxn(sponsor.amountMxn)}

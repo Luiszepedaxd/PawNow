@@ -4,11 +4,9 @@ import type { Dog } from "@/types";
  * ─────────────────────────────────────────────────────────────────────────
  *  LOMITOS DE PAWNOW
  * ─────────────────────────────────────────────────────────────────────────
- *  Los 3 lomitos de abajo son DE EJEMPLO (isExample: true). Para poner los
- *  reales:
- *    1. Sube sus fotos a /public/dogs/ (jpg, png, webp o svg).
- *    2. Reemplaza o agrega objetos en este arreglo.
- *    3. Quita `isExample: true` para que desaparezca la etiqueta "Ejemplo".
+ *  Para cambiar o agregar lomitos:
+ *    1. Sube sus fotos a Supabase Storage (bucket público `dogs`).
+ *    2. Reemplaza o agrega objetos en este arreglo con la URL pública.
  *
  *  - `slug` es la URL del perfil (/lomitos/<slug>): minúsculas, sin acentos.
  *  - `photos[0]` es la portada y debe tener `alt` descriptivo.
@@ -51,7 +49,6 @@ export const dogs: Dog[] = [
       { id: "canela-4", name: "Padrino anónimo", amountMxn: 50 },
       { id: "canela-5", name: "Mich", amountMxn: 20 },
     ],
-    isExample: true,
   },
   {
     slug: "don-frijol",
@@ -88,7 +85,6 @@ export const dogs: Dog[] = [
       { id: "frijol-4", name: "Padrino anónimo", amountMxn: 100 },
       { id: "frijol-5", name: "Pepe", amountMxn: 50 },
     ],
-    isExample: true,
   },
   {
     slug: "tlacoyo",
@@ -127,7 +123,6 @@ export const dogs: Dog[] = [
       { id: "tlacoyo-6", name: "Beto", amountMxn: 50 },
       { id: "tlacoyo-7", name: "Nay", amountMxn: 50 },
     ],
-    isExample: true,
   },
 ];
 

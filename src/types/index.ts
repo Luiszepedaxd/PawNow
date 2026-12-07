@@ -47,8 +47,6 @@ export interface Dog {
   /** Lo que lleva recaudado hoy, en pesos. */
   raisedMxn: number;
   sponsors: Sponsor[];
-  /** true = datos de ejemplo (muestra una etiqueta "Ejemplo" en la interfaz). */
-  isExample?: boolean;
 }
 
 /* ---------------------------- Donaciones ---------------------------- */
@@ -102,6 +100,4 @@ export interface RescuerProfile {
   headline: string;
   paragraphs: string[];
   photo: DogPhoto;
-  /** true = texto placeholder (muestra etiqueta "Texto de ejemplo"). */
-  isExample?: boolean;
 }

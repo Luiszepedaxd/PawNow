@@ -3,15 +3,13 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { DogImage } from "@/components/ui/DogImage";
-import { ExampleBadge } from "@/components/ui/ExampleBadge";
 import type { DogPhoto } from "@/types";
 
 interface DogGalleryProps {
   photos: DogPhoto[];
-  isExample?: boolean;
 }
 
-export function DogGallery({ photos, isExample }: DogGalleryProps) {
+export function DogGallery({ photos }: DogGalleryProps) {
   const [index, setIndex] = useState(0);
   const current = photos[index] ?? photos[0];
   if (!current) return null;
@@ -35,7 +33,6 @@ export function DogGallery({ photos, isExample }: DogGalleryProps) {
             />
           </motion.div>
         </AnimatePresence>
-        {isExample ? <ExampleBadge className="absolute left-4 top-4 z-10" /> : null}
       </div>
 
       {photos.length > 1 ? (

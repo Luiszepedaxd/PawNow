@@ -1,5 +1,4 @@
 import { Reveal } from "@/components/ui/Reveal";
-import { ExampleBadge } from "@/components/ui/ExampleBadge";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { formatDate, formatMxn } from "@/lib/format";
 import type { TransparencyRow } from "@/lib/transparency";
@@ -7,10 +6,9 @@ import type { TransparencyRow } from "@/lib/transparency";
 interface TransparencyProps {
   rows: TransparencyRow[];
   totalMxn: number;
-  isExample: boolean;
 }
 
-export function Transparency({ rows, totalMxn, isExample }: TransparencyProps) {
+export function Transparency({ rows, totalMxn }: TransparencyProps) {
   return (
     <section
       id="transparencia"
@@ -36,7 +34,6 @@ export function Transparency({ rows, totalMxn, isExample }: TransparencyProps) {
                   {formatMxn(totalMxn)}
                 </span>
               </p>
-              {isExample ? <ExampleBadge label="Datos de ejemplo" /> : null}
             </div>
 
             {rows.length === 0 ? (

@@ -2,11 +2,9 @@ import type { TransparencyEntry } from "@/types";
 
 /**
  * Registro público de en qué se usó el dinero.
- * Los movimientos de abajo son DE EJEMPLO: reemplázalos con los reales
- * (uno por gasto) y pon `isExample` en false.
+ * Reemplaza los movimientos de abajo con los gastos reales (uno por gasto).
  */
-export const transparency: { isExample: boolean; entries: TransparencyEntry[] } = {
-  isExample: true,
+export const transparency: { entries: TransparencyEntry[] } = {
   entries: [
     {
       id: "t-1",

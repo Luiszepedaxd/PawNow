@@ -1,6 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { DogImage } from "@/components/ui/DogImage";
-import { ExampleBadge } from "@/components/ui/ExampleBadge";
 import type { RescuerProfile } from "@/types";
 
 interface AboutRescuerProps {
@@ -16,16 +15,11 @@ export function AboutRescuer({ rescuer }: AboutRescuerProps) {
     >
       <div className="grid items-center gap-12 md:grid-cols-2">
         <Reveal>
-          <div className="relative mx-auto max-w-md">
-            <div className="relative aspect-[4/3] -rotate-2 overflow-hidden rounded-[2rem] bg-cream-200 shadow-lift ring-4 ring-white">
-              <DogImage
-                photo={rescuer.photo}
-                sizes="(min-width: 768px) 480px, 100vw"
-              />
-            </div>
-            {rescuer.isExample ? (
-              <ExampleBadge label="Foto de ejemplo" className="absolute -bottom-3 right-4" />
-            ) : null}
+          <div className="relative mx-auto aspect-[4/3] max-w-md -rotate-2 overflow-hidden rounded-[2rem] bg-cream-200 shadow-lift ring-4 ring-white">
+            <DogImage
+              photo={rescuer.photo}
+              sizes="(min-width: 768px) 480px, 100vw"
+            />
           </div>
         </Reveal>
 
@@ -43,12 +37,6 @@ export function AboutRescuer({ rescuer }: AboutRescuerProps) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-
-          {rescuer.isExample ? (
-            <p className="mt-5">
-              <ExampleBadge label="Texto de ejemplo" />
-            </p>
-          ) : null}
         </Reveal>
       </div>
     </section>

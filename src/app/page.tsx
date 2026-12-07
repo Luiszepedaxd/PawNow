@@ -27,7 +27,6 @@ export default async function HomePage() {
       <Transparency
         rows={rows}
         totalMxn={sumEntries(transparency.entries)}
-        isExample={transparency.isExample}
       />
     </>
   );

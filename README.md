@@ -27,9 +27,9 @@ npm run typecheck  # TypeScript
 
 ## Cómo cambiar los perritos
 
-Todo vive en **`src/data/dogs.ts`**. Los 3 lomitos que vienen (Canela, Don Frijol y Tlacoyo) son **de ejemplo** y muestran una etiqueta "Ejemplo".
+Todo vive en **`src/data/dogs.ts`**. Los 3 lomitos que vienen (Canela, Don Frijol y Tlacoyo) tienen fotos ilustrativas generadas con IA, guardadas en Supabase Storage.
 
-1. Sube las fotos del lomito a `public/dogs/` (jpg, png, webp o svg).
+1. Sube las fotos del lomito al bucket público `dogs` de Supabase Storage.
 2. En `src/data/dogs.ts` reemplaza o agrega objetos al arreglo `dogs`:
 
 ```ts
@@ -50,13 +50,11 @@ Todo vive en **`src/data/dogs.ts`**. Los 3 lomitos que vienen (Canela, Don Frijo
 }
 ```
 
-3. Quita `isExample: true` para que desaparezca la etiqueta "Ejemplo".
-
 Lo demás que puedes editar:
 
 | Qué | Dónde |
 | --- | --- |
-| Sección "Sobre la rescatista" (texto y foto) | `src/data/rescuer.ts` + `public/rescuer/` |
+| Sección "Sobre la rescatista" (texto y foto) | `src/data/rescuer.ts` (foto en Supabase Storage, bucket `dogs`) |
 | Transparencia (en qué se usó el dinero) | `src/data/transparency.ts` |
 | Aviso legal del footer y textos del sitio | `src/lib/site.ts` |
 | Colores y tipografías | `src/app/globals.css` (bloque `@theme`) |
