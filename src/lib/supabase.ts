@@ -42,7 +42,8 @@ export async function sb<T>(path: string, init: SbInit = {}): Promise<T> {
     ...rest,
     headers: {
       apikey: key,
-      Authorization: `Bearer ${key}`,
+      // Las keys nuevas (sb_secret_...) van solo en apikey; las legacy JWT también en Authorization.
+      ...(key.startsWith("eyJ") ? { Authorization: `Bearer ${key}` } : {}),
       "Content-Type": "application/json",
       ...(returning ? { Prefer: "return=representation" } : {}),
     },
