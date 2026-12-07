@@ -55,8 +55,8 @@ export function Hero({ featured }: HeroProps) {
           </h1>
 
           <motion.p {...rise(0.1)} className="mt-5 max-w-xl text-lg text-cafe-700 sm:text-xl">
-            Elige a tu lomito, dona con CoDi desde tu celular y míralo llenar su
-            plato en vivo. Sin comisiones, sin vueltas y con mucha cola moviéndose.
+            Elige a tu lomito, dona con CoDi desde tu celular y ve en vivo cómo
+            avanza su meta. Sin comisiones, sin vueltas y con mucha cola moviéndose.
           </motion.p>
 
           <motion.div {...rise(0.2)} className="mt-8 flex flex-col gap-3 sm:flex-row">

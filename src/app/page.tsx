@@ -2,6 +2,7 @@ import { DogGrid } from "@/components/dogs/DogGrid";
 import { AboutRescuer } from "@/components/home/AboutRescuer";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
+import { WhatIsPawNow } from "@/components/home/WhatIsPawNow";
 import { Transparency } from "@/components/transparency/Transparency";
 import { WhyCodi } from "@/components/home/WhyCodi";
 import { rescuerOfTheMonth } from "@/data/rescuers";
@@ -22,6 +23,7 @@ export default async function HomePage() {
   return (
     <>
       {featured ? <Hero featured={featured} /> : null}
+      <WhatIsPawNow />
       <HowItWorks />
       <DogGrid dogs={activeDogs} />
       <WhyCodi />

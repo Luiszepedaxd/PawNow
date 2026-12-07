@@ -22,6 +22,11 @@ export function Footer() {
           <nav aria-label="Pie de página">
             <ul className="grid grid-cols-2 gap-x-10 gap-y-2 font-bold">
               <li>
+                <Link className="hover:text-white hover:underline" href="/#que-es">
+                  ¿Qué es PawNow?
+                </Link>
+              </li>
+              <li>
                 <Link className="hover:text-white hover:underline" href="/#como-funciona">
                   Cómo funciona
                 </Link>

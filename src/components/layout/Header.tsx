@@ -3,6 +3,7 @@ import { PawIcon } from "@/components/icons";
 import { buttonStyles } from "@/components/ui/button-styles";
 
 const NAV_LINKS = [
+  { href: "/#que-es", label: "¿Qué es PawNow?" },
   { href: "/#como-funciona", label: "Cómo funciona" },
   { href: "/#lomitos", label: "Lomitos" },
   { href: "/#por-que-codi", label: "Por qué CoDi" },
