@@ -7,13 +7,12 @@ export { DonationServiceError, HttpDonationService } from "./donations";
 let cached: DonationService | null | undefined;
 
 /**
- * Punto único donde se decide qué implementación usar.
- * Regresa null si NEXT_PUBLIC_API_URL no está definida: en ese caso la
- * interfaz muestra "Donativos disponibles muy pronto" y NUNCA simula un pago.
+ * Punto único donde se decide qué implementación usar. API_URL por defecto es
+ * el mismo sitio ("/api"). Nunca se simula un pago: si el backend falla, se muestra el error.
  */
 export function getDonationService(): DonationService | null {
   if (cached === undefined) {
-    cached = API_URL ? new HttpDonationService(API_URL) : null;
+    cached = new HttpDonationService(API_URL);
   }
   return cached;
 }

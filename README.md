@@ -5,7 +5,7 @@ Landing y sitio de **PawNow**, un proyecto para el Hackatón México 2026: la ge
 - Next.js 15 (App Router) + TypeScript estricto
 - Tailwind CSS 4
 - Framer Motion (respeta `prefers-reduced-motion`)
-- Sin backend propio: el cobro y los webhooks viven en un backend aparte (AWS Lambda + API Gateway). El frontend solo llama a `NEXT_PUBLIC_API_URL`.
+- Backend propio en las rutas de Next.js (`src/app/api`), desplegado en Vercel: crea cobros CoDi con la API de [pey](https://docs.pey.mx/) y recibe sus webhooks. Base de datos: Supabase (Postgres).
 
 ## Cómo correrlo
 
@@ -62,60 +62,65 @@ Lo demás que puedes editar:
 | Colores y tipografías | `src/app/globals.css` (bloque `@theme`) |
 | Montos rápidos y límites (mín./máx.) | `src/lib/donation-rules.ts` |
 
-> `raisedMxn` y los padrinos de `dogs.ts` son la fuente de la barra al cargar la página. Cuando un pago se confirma, la barra y la lista se actualizan en la pantalla de quien donó. Si tu backend llega a exponer los totales reales, el único lugar a cambiar es el hook `src/hooks/useDogProgress.ts`.
+> Con Supabase configurado, la meta, lo recaudado y los padrinos salen de la base de datos (`dog_progress` + donativos pagados; la página se refresca cada 30 s). `dogs.ts` sigue siendo la fuente de fotos, historia, etc., y el respaldo si Supabase no está configurado o falla. **Un lomito nuevo debe agregarse en los dos lados**: `dogs.ts` y la tabla `dogs` (mismo `slug`; ver `supabase/seed.sql`).
 
-## Cómo configurar `NEXT_PUBLIC_API_URL`
+## Backend de donativos (CoDi con pey)
+
+```
+Navegador ──POST /api/donations──▶ Next.js ──POST /codi/qr──▶ pey (api.pey.mx)
+    ▲  (QR, id)                     │  guarda donación "pending" en Supabase
+    │                               ▼
+    └──GET /api/donations/{id}── Supabase ◀──webhook firmado── pey
+        (cada 3 s)                 marca "paid" (idempotente) y suma a la meta
+```
+
+- `POST /api/donations` `{ dogSlug, amount, sponsorName? }` valida (monto entero de $10 a $10,000), guarda la donación como `pending`, crea un **QR CoDi** en pey (vigencia 15 min) y regresa `{ id, status, qrImageUrl, expiresAt }`.
+- `GET /api/donations/{id}` regresa `{ id, status, amount, expiresAt }` (`pending | paid | expired | failed`). Nunca devuelve llaves. Como respaldo del webhook, de vez en cuando consulta a pey si el QR ya se pagó. `expired` se calcula por vigencia del QR (pey no tiene ese estatus).
+- `POST /api/webhooks/pey` verifica la firma ([Standard Webhooks](https://docs.pey.mx/docs/webhooks/introduction/)) y, con el evento `codi.qr.payment_received`, marca la donación como `paid`. Es idempotente (`pey_transaction_id` es único). Si alguien paga **otra vez** el mismo QR (pey lo permite), se registra como un donativo pagado adicional.
+- **El pago nunca se simula**: `paid` solo sale del webhook de pey (o de su API de transacciones).
+- Solo hay QR: en la computadora se escanea con la app del banco. pey no documenta un deep link CoDi para abrir el banco desde el mismo celular, así que en celular se pide escanear el QR desde otro dispositivo (o captura de pantalla).
+- Sin límite de peticiones propio (pey tiene `429 CALL_LIMIT_REACHED`; su límite exacto no está documentado). Si hay abuso, agrega rate limiting (p. ej. Vercel WAF).
+
+## Configuración paso a paso
+
+### 1. Supabase
+
+1. Las tablas `dogs`, `donations` y la vista `dog_progress` ya deben existir.
+2. En **SQL Editor** pega y corre **`supabase/seed.sql`**: agrega la columna `pey_transaction_id` y los lomitos de ejemplo (se puede repetir sin problema).
+3. En **Project Settings → API** copia la **Project URL** (`SUPABASE_URL`) y la llave **`service_role`** (`SUPABASE_SERVICE_ROLE_KEY`). Esa llave es secreta: solo va en Vercel/`.env.local`.
+
+### 2. pey
+
+1. En [portal.pey.mx](https://portal.pey.mx) → **Desarrollador** crea la API key (`PEY_API_KEY`) ligada a tu cuenta CoDi. Registrar una cuenta bancaria CoDi tarda ~5 días hábiles; la cuenta de pruebas de pey (CLABE `012180015826225713`) se activa al instante. **No hay sandbox**: las pruebas son cobros reales; usa el monto mínimo del sitio ($10, `src/lib/donation-rules.ts`) hacia tu propia cuenta.
+2. Despliega primero (paso 3) y luego registra el webhook: portal pey → **Desarrollador** → engrane de tu API key → URL del webhook **`https://www.pawnow.org/api/webhooks/pey`** → **Crear Webhook**. El portal muestra el secreto (`whsec_…`): ese es `PEY_WEBHOOK_SECRET`. Solo se permite un webhook por API key. En el engrane → **Webhook Logs** ves cada entrega y la respuesta.
+
+### 3. Vercel (Settings → Environment Variables)
+
+| Variable | Valor |
+| --- | --- |
+| `PEY_API_KEY` | API key de pey |
+| `PEY_WEBHOOK_SECRET` | `whsec_…` del webhook |
+| `SUPABASE_URL` | URL del proyecto Supabase |
+| `SUPABASE_SERVICE_ROLE_KEY` | llave `service_role` |
+| `PEY_BANK_ACCOUNT_ID` | (opcional) ULID de una cuenta bancaria registrada en pey |
+
+Después de agregarlas haz un **Redeploy**. No pongas estas llaves con prefijo `NEXT_PUBLIC_`.
+
+### 4. Probar en producción
+
+Entra a un lomito, dona, escanea el QR con tu banco y espera la celebración. Revisa en Supabase (`donations`) que pase de `pending` a `paid`, y en pey los **Webhook Logs**.
+
+### Chequeo de la firma del webhook
 
 ```bash
-cp .env.example .env.local
+npm run check:webhook   # requiere Node 22.6+ (ejecuta TypeScript directo)
 ```
-
-```env
-NEXT_PUBLIC_API_URL=https://abc123.execute-api.us-east-1.amazonaws.com/prod
-```
-
-- Sin diagonal final.
-- **Si no está definida, el botón dice "Donativos disponibles muy pronto"** y no pasa nada al tocarlo. PawNow nunca simula un pago exitoso.
-- Las variables `NEXT_PUBLIC_*` se incluyen al **compilar**: si la cambias, vuelve a correr `npm run build` (o redespliega en Vercel).
-- Tu API debe permitir CORS desde el dominio del sitio.
-
-Opcional: `NEXT_PUBLIC_SITE_URL` (ej. `https://pawnow.mx`) para las URLs absolutas de Open Graph. En Vercel se detecta sola.
-
-### Contrato del API
-
-**`POST {NEXT_PUBLIC_API_URL}/donations`**
-
-```jsonc
-// Petición
-{ "dogSlug": "canela", "amount": 100, "sponsorName": "Lalo" }   // sponsorName es opcional
-
-// Respuesta (200/201)
-{
-  "id": "don_123",
-  "status": "pending",
-  "paymentUrl": "https://…",         // link de pago CoDi (solo https)
-  "qrImageUrl": "https://… o data:image/png;base64,…",
-  "expiresAt": "2026-12-07T18:30:00Z" // opcional
-}
-```
-
-Debe venir al menos `paymentUrl` o `qrImageUrl`. En celular se muestra el botón "Pagar con CoDi en mi banco" (`paymentUrl`); en computadora, el QR.
-
-**`GET {NEXT_PUBLIC_API_URL}/donations/{id}`**
-
-```json
-{ "id": "don_123", "status": "paid" }
-```
-
-`status` puede ser `pending`, `paid`, `expired` o `failed`. El frontend consulta cada 3 s (con espera creciente si hay fallos de red), consulta de inmediato cuando la persona regresa de la app de su banco y se rinde a los 10 min o en `expiresAt`. Cuando llega `paid` se lanza la celebración y se actualiza la barra.
-
-> Importante: el estatus `paid` debe salir de la confirmación real del banco/webhook en tu backend, nunca del frontend.
 
 ## Cómo desplegar en Vercel
 
 1. Sube el repo a GitHub.
 2. En [vercel.com/new](https://vercel.com/new) importa el repositorio. Vercel detecta Next.js solo; no hay que configurar nada más.
-3. En **Settings → Environment Variables** agrega `NEXT_PUBLIC_API_URL` (y opcionalmente `NEXT_PUBLIC_SITE_URL`).
+3. En **Settings → Environment Variables** agrega las variables de la tabla de arriba (ver «Configuración paso a paso»).
 4. Despliega. Si cambias variables después, haz un **Redeploy**.
 
 ## Arquitectura
@@ -123,6 +128,7 @@ Debe venir al menos `paymentUrl` o `qrImageUrl`. En celular se muestra el botón
 ```
 src/
 ├─ app/                  Rutas (App Router): home, /lomitos/[slug], OG images, sitemap, robots
+│  └─ api/               Backend: donations, donations/[id], webhooks/pey
 ├─ components/
 │  ├─ home/              Hero, HowItWorks, WhyCodi, AboutRescuer, Transparency
 │  ├─ dogs/              DogCard, DogGrid, DogProfile, DogGallery, SponsorList
@@ -132,7 +138,7 @@ src/
 ├─ hooks/                useDonation, usePaymentStatus, useDogProgress, useDonationForm, useFocusTrap
 ├─ services/donations.ts Interfaz DonationService + implementación HttpDonationService
 ├─ data/                 dogs.ts, rescuer.ts, transparency.ts
-├─ lib/                  Funciones puras: formato, validaciones, progreso, URLs seguras
+├─ lib/                  Formato, validaciones, progreso, URLs seguras + servidor: supabase.ts, pey.ts, pey-webhook.ts, donations-server.ts, dogs-live.ts
 └─ types/                Tipos compartidos
 ```
 

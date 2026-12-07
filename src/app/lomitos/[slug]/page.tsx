@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DogProfile } from "@/components/dogs/DogProfile";
-import { getAllDogs, getDogBySlug } from "@/data/dogs";
+import { getAllDogs } from "@/data/dogs";
+import { getDogLive } from "@/lib/dogs-live";
 import { formatMxn } from "@/lib/format";
 
 interface PageProps {
@@ -9,6 +10,8 @@ interface PageProps {
 }
 
 export const dynamicParams = false;
+// Debe ser literal; igual a PROGRESS_REVALIDATE.
+export const revalidate = 30;
 
 export function generateStaticParams() {
   return getAllDogs().map((dog) => ({ slug: dog.slug }));
@@ -16,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const dog = getDogBySlug(slug);
+  const dog = await getDogLive(slug);
   if (!dog) return {};
 
   const title = `Apadrina a ${dog.name}`;
@@ -37,7 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DogPage({ params }: PageProps) {
   const { slug } = await params;
-  const dog = getDogBySlug(slug);
+  const dog = await getDogLive(slug);
   if (!dog) notFound();
 
   return <DogProfile dog={dog} />;

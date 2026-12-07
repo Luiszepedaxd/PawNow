@@ -4,13 +4,16 @@ import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { Transparency } from "@/components/home/Transparency";
 import { WhyCodi } from "@/components/home/WhyCodi";
-import { getAllDogs } from "@/data/dogs";
 import { rescuer } from "@/data/rescuer";
 import { transparency } from "@/data/transparency";
+import { getDogsLive } from "@/lib/dogs-live";
 import { buildTransparencyRows, sumEntries } from "@/lib/transparency";
 
-export default function HomePage() {
-  const dogs = getAllDogs();
+// Debe ser literal (Next no acepta un import aquí); igual a PROGRESS_REVALIDATE.
+export const revalidate = 30;
+
+export default async function HomePage() {
+  const dogs = await getDogsLive();
   const featured = dogs[0];
   const rows = buildTransparencyRows(transparency.entries, dogs);
 
