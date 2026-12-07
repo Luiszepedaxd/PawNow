@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DogCard } from "@/components/dogs/DogCard";
+import { VerificationBadges } from "@/components/rescuer/VerificationBadges";
 import { ArrowLeftIcon } from "@/components/icons";
 import { DogImage } from "@/components/ui/DogImage";
 import { Reveal } from "@/components/ui/Reveal";
@@ -78,6 +79,7 @@ export default async function RescuerPage({ params }: PageProps) {
           </p>
           <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{rescuer.name}</h1>
           <p className="mt-2 font-display text-xl text-cafe-700">{rescuer.headline}</p>
+          <VerificationBadges verifications={rescuer.verifications} className="mt-4" />
 
           <section aria-labelledby="historia-rescatista" className="mt-6">
             <h2 id="historia-rescatista" className="sr-only">

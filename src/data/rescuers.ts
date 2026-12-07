@@ -20,6 +20,8 @@ export const rescuers: RescuerProfile[] = [
       "Hoy cuido a varios lomitos rescatados: les doy de comer, los llevo al veterinario y les busco una familia. Cada mes hay croquetas, vacunas y medicinas que pagar.",
       "Abrí PawNow para que nadie cargue solo con esto. Con tu ayuda, cada lomito tiene quién lo apadrine mientras encuentra su hogar.",
     ],
+    // Insignias posibles: "identity" (INE + domicilio) y "civil-association" (asociación civil registrada).
+    verifications: ["identity"],
     photo: {
       src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/rescuer.webp",
       alt: "Mariana, la rescatista, abrazando a dos lomitos rescatados en su patio.",

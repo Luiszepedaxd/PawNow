@@ -53,6 +53,11 @@ export const dogs: Dog[] = [
       { id: "canela-5", name: "Mich", amountMxn: 20 },
     ],
     rescuerSlug: "mariana",
+    updates: [
+      { date: "2026-11-10", title: "Rescatada", detail: "La encontramos afuera de una panadería, empapadita por la lluvia.", photo: { src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/canela-3.webp", alt: "Canela de pie en un patio con macetas y papel picado." } },
+      { date: "2026-11-18", title: "Consulta veterinaria", detail: "Revisión general: está sana, solo un poco flaquita." },
+      { date: "2026-12-01", title: "En cuidado", detail: "Vive en el patio de la rescatista mientras le buscamos familia.", photo: { src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/canela-2.webp", alt: "Canela recostada en el sillón." } },
+    ],
   },
   {
     slug: "don-frijol",
@@ -90,6 +95,11 @@ export const dogs: Dog[] = [
       { id: "frijol-5", name: "Pepe", amountMxn: 50 },
     ],
     rescuerSlug: "mariana",
+    updates: [
+      { date: "2026-11-12", title: "Rescatado", detail: "Llegó con una patita lastimada." },
+      { date: "2026-11-27", title: "Consulta y radiografías", detail: "Las radiografías confirman que necesita cirugía en la patita.", photo: { src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/don-frijol-1.webp", alt: "Don Frijol descansando en el pasto de un parque." } },
+      { date: "2026-12-03", title: "En tratamiento", detail: "Con medicina para el dolor mientras juntamos lo de su cirugía." },
+    ],
   },
   {
     slug: "tlacoyo",
@@ -129,6 +139,10 @@ export const dogs: Dog[] = [
       { id: "tlacoyo-7", name: "Nay", amountMxn: 50 },
     ],
     rescuerSlug: "mariana",
+    updates: [
+      { date: "2026-11-15", title: "Rescatado", detail: "Llegó en una caja de zapatos con su camada." },
+      { date: "2026-12-02", title: "Primera vacuna y desparasitación", detail: "Ya recibió su primera vacuna y su desparasitante." },
+    ],
   },
 
   /* ------------------------- Lomitos nuevos ------------------------- */
@@ -165,6 +179,10 @@ export const dogs: Dog[] = [
       { id: "5eed0000-0000-4000-8000-000000000031", name: "Lupita R.", amountMxn: 100 },
     ],
     rescuerSlug: "mariana",
+    updates: [
+      { date: "2026-11-20", title: "Rescatado", detail: "Siguió a la rescatista hasta su casa y ya no se quiso ir." },
+      { date: "2026-11-30", title: "Consulta veterinaria", detail: "Revisión general: todo en orden." },
+    ],
   },
   {
     slug: "nube",
@@ -199,6 +217,10 @@ export const dogs: Dog[] = [
       { id: "5eed0000-0000-4000-8000-000000000041", name: "Los Ramírez", amountMxn: 300 },
     ],
     rescuerSlug: "mariana",
+    updates: [
+      { date: "2026-11-18", title: "Rescatada", detail: "La encontramos temblando debajo de un coche." },
+      { date: "2026-12-01", title: "En tratamiento", detail: "Tratamiento para la piel y buena alimentación." },
+    ],
   },
   {
     slug: "tamal",
@@ -232,6 +254,10 @@ export const dogs: Dog[] = [
       { id: "5eed0000-0000-4000-8000-000000000051", name: "Sofi", amountMxn: 80 },
     ],
     rescuerSlug: "mariana",
+    updates: [
+      { date: "2026-11-25", title: "Rescatado", detail: "Andaba rondando un puesto de tamales." },
+      { date: "2026-12-04", title: "Consulta veterinaria", detail: "Revisión de cachorro; faltan sus vacunas." },
+    ],
   },
 
   /* ----------------------- Rescates completados ----------------------- */
@@ -271,6 +297,12 @@ export const dogs: Dog[] = [
     rescuerSlug: "mariana",
     completed: true,
     outcome: "Adoptada · ya tiene familia",
+    updates: [
+      { date: "2026-07-20", title: "Rescatada", detail: "Llegó flaquita, con las costillas marcadas." },
+      { date: "2026-08-05", title: "Consulta y vitaminas", detail: "Empezó su recuperación con buena comida y vitaminas." },
+      { date: "2026-08-28", title: "Esterilizada", detail: "Cirugía de esterilización sin complicaciones." },
+      { date: "2026-09-06", title: "Adoptada", detail: "Ya tiene familia y su propio sillón.", photo: { src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/gordita-1.webp", alt: "Gordita sentada en la sala de su nuevo hogar." } },
+    ],
   },
   {
     slug: "pancho",
@@ -308,6 +340,11 @@ export const dogs: Dog[] = [
     rescuerSlug: "mariana",
     completed: true,
     outcome: "Adoptado · ya tiene familia",
+    updates: [
+      { date: "2026-06-15", title: "Rescatado", detail: "Vivía en el parque con una herida en la pata." },
+      { date: "2026-07-02", title: "Curación de su patita", detail: "Limpieza, antibiótico y curaciones hasta sanar." },
+      { date: "2026-08-01", title: "Adoptado", detail: "Ahora tiene casa, patio y muchas pelotas.", photo: { src: "https://dqvzdmlemvcsaozwspoj.supabase.co/storage/v1/object/public/dogs/pancho-1.webp", alt: "Pancho corriendo feliz por el pasto de un parque." } },
+    ],
   },
   {
     slug: "concha",
@@ -344,6 +381,11 @@ export const dogs: Dog[] = [
     rescuerSlug: "mariana",
     completed: true,
     outcome: "Adoptada · ya tiene familia",
+    updates: [
+      { date: "2026-08-20", title: "Rescatada", detail: "Andaba por el mercado, greñuda y desconfiada." },
+      { date: "2026-09-12", title: "Baño, corte y revisión", detail: "Baño, corte de pelo y revisión veterinaria completa." },
+      { date: "2026-10-03", title: "Adoptada", detail: "Hoy tiene un hogar donde la apapachan." },
+    ],
   },
 ];
 

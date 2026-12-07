@@ -5,6 +5,7 @@ import { useState } from "react";
 import { DonateButton } from "@/components/donation/DonateButton";
 import { DonateModal } from "@/components/donation/DonateModal";
 import { ArrowLeftIcon } from "@/components/icons";
+import { Transparency } from "@/components/transparency/Transparency";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Reveal } from "@/components/ui/Reveal";
 import { useDogProgress } from "@/hooks/useDogProgress";
@@ -12,7 +13,10 @@ import { useDonation } from "@/hooks/useDonation";
 import { formatMxn, formatSex } from "@/lib/format";
 import { getDonationService } from "@/services";
 import type { Dog } from "@/types";
+import { transparency } from "@/data/transparency";
+import { buildDogLedgers, buildTransparencyRows, sumEntries } from "@/lib/transparency";
 import { DogGallery } from "./DogGallery";
+import { DogTimeline } from "./DogTimeline";
 import { SponsorList } from "./SponsorList";
 
 interface DogProfileProps {
@@ -124,6 +128,8 @@ export function DogProfile({ dog }: DogProfileProps) {
         </section>
 
         <div className="md:col-start-1 md:row-start-3">
+          <DogTimeline dogName={dog.name} updates={dog.updates ?? []} />
+
           <SponsorList
             dogName={dog.name}
             sponsors={progress.sponsors}
@@ -131,6 +137,18 @@ export function DogProfile({ dog }: DogProfileProps) {
           />
         </div>
       </div>
+
+      <Transparency
+        compact
+        rows={buildTransparencyRows(
+          transparency.entries.filter((entry) => entry.dogSlug === dog.slug),
+          [dog],
+        )}
+        ledgers={buildDogLedgers([dog], transparency.entries)}
+        totalSpentMxn={sumEntries(
+          transparency.entries.filter((entry) => entry.dogSlug === dog.slug),
+        )}
+      />
 
       {/* Barra fija para donar con el pulgar en el celular */}
       {closed ? null : (

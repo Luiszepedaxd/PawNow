@@ -53,6 +53,8 @@ export interface Dog {
   completed?: boolean;
   /** Desenlace para rescates completados, ej. "Ya tiene familia". */
   outcome?: string;
+  /** Línea de tiempo del lomito (en orden cronológico). */
+  updates?: DogUpdate[];
 }
 
 /* ---------------------------- Donaciones ---------------------------- */
@@ -91,15 +93,44 @@ export interface Donation extends DonationSnapshot {
 
 export type AmountSelection = number | "custom";
 
+/** Veterinaria aliada certificada donde la rescatista comprueba sus gastos. */
+export interface VetClinic {
+  slug: string;
+  name: string;
+  /** Ej. "Coyoacán, CDMX". */
+  neighborhood: string;
+  /** MVZ responsable. */
+  vetName: string;
+  /** Solo los últimos dígitos de la cédula profesional (nunca el número completo). */
+  cedulaMasked: string;
+}
+
 export interface TransparencyEntry {
   id: string;
   /** Fecha ISO (AAAA-MM-DD). */
   date: string;
   concept: string;
   amountMxn: number;
-  /** Si el gasto fue para un lomito en particular. */
-  dogSlug?: string;
+  /** Lomito al que se destinó el gasto. */
+  dogSlug: string;
+  /** Veterinaria aliada que emitió la factura. */
+  clinicSlug: string;
+  /** Primeros y últimos 4 caracteres del folio fiscal (UUID) del CFDI. */
+  cfdi: { start: string; end: string };
+  /** Foto del ticket/factura o del lomito en la veterinaria. */
+  evidence: DogPhoto;
 }
+
+/** Actualización con fecha en la línea de tiempo de un lomito. */
+export interface DogUpdate {
+  /** Fecha ISO (AAAA-MM-DD). */
+  date: string;
+  title: string;
+  detail?: string;
+  photo?: DogPhoto;
+}
+
+export type RescuerVerification = "identity" | "civil-association";
 
 export interface RescuerProfile {
   /** Se usa en la URL: /rescatistas/[slug]. */
@@ -109,4 +140,6 @@ export interface RescuerProfile {
   headline: string;
   paragraphs: string[];
   photo: DogPhoto;
+  /** Insignias de verificación de la rescatista. */
+  verifications: RescuerVerification[];
 }

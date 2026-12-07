@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
+import { VerificationBadges } from "@/components/rescuer/VerificationBadges";
 import { Reveal } from "@/components/ui/Reveal";
 import { DogImage } from "@/components/ui/DogImage";
 import type { RescuerProfile } from "@/types";
@@ -45,6 +46,7 @@ export function AboutRescuer({ rescuer }: AboutRescuerProps) {
             Hola, soy {rescuer.name}
           </h2>
           <p className="mt-2 font-display text-xl text-cafe-700">{rescuer.headline}</p>
+          <VerificationBadges verifications={rescuer.verifications} className="mt-3" />
 
           <div className="mt-5 space-y-4 text-lg text-cafe-600">
             {rescuer.paragraphs.map((paragraph) => (

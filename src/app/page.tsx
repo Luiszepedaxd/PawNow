@@ -2,12 +2,12 @@ import { DogGrid } from "@/components/dogs/DogGrid";
 import { AboutRescuer } from "@/components/home/AboutRescuer";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
-import { Transparency } from "@/components/home/Transparency";
+import { Transparency } from "@/components/transparency/Transparency";
 import { WhyCodi } from "@/components/home/WhyCodi";
 import { rescuerOfTheMonth } from "@/data/rescuers";
 import { transparency } from "@/data/transparency";
 import { getDogsLive } from "@/lib/dogs-live";
-import { buildTransparencyRows, sumEntries } from "@/lib/transparency";
+import { buildDogLedgers, buildTransparencyRows, sumEntries } from "@/lib/transparency";
 
 // Debe ser literal (Next no acepta un import aquí); igual a PROGRESS_REVALIDATE.
 export const revalidate = 30;
@@ -28,7 +28,8 @@ export default async function HomePage() {
       <AboutRescuer rescuer={rescuerOfTheMonth} />
       <Transparency
         rows={rows}
-        totalMxn={sumEntries(transparency.entries)}
+        ledgers={buildDogLedgers(dogs, transparency.entries)}
+        totalSpentMxn={sumEntries(transparency.entries)}
       />
     </>
   );
