@@ -1,5 +1,7 @@
 import { SupabaseError, sb } from "@/lib/supabase";
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 /**
  * Marca como pagada la donación del QR `chargeId` (IDC de pey). Idempotente y
  * compartida por el webhook y por la conciliación de GET /api/donations/[id].
@@ -12,15 +14,21 @@ import { SupabaseError, sb } from "@/lib/supabase";
  * Devuelve false si el QR no es de ninguna donación nuestra.
  */
 export async function applyPayment(p: {
+  /** IDC del QR o transactionId del push. */
   chargeId: string;
+  /** Solo push: respaldo si la metadata del webhook trae nuestro donationId. */
+  donationId?: string;
   transactionId: string;
   amount: number;
   datePaid: number;
 }): Promise<boolean> {
   const paid_at = new Date(p.datePaid * 1000).toISOString();
-  const [donation] = await sb<{ id: string; dog_id: string; sponsor_name: string | null }[]>(
-    `donations?select=id,dog_id,sponsor_name&pey_charge_id=eq.${encodeURIComponent(p.chargeId)}`,
-  );
+  const find = (filter: string) =>
+    sb<{ id: string; dog_id: string; sponsor_name: string | null }[]>(
+      `donations?select=id,dog_id,sponsor_name&${filter}`,
+    );
+  let [donation] = await find(`pey_charge_id=eq.${encodeURIComponent(p.chargeId)}`);
+  if (!donation && p.donationId && UUID.test(p.donationId)) [donation] = await find(`id=eq.${p.donationId}`);
   if (!donation) return false;
 
   const updated = await sb<unknown[]>(`donations?id=eq.${donation.id}&status=neq.paid`, {

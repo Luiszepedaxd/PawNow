@@ -5,6 +5,9 @@
  *   - Auth: Authorization: Bearer <PEY_API_KEY>
  *   - POST /codi/qr                    -> 201 { id (IDC de Banxico), qrString, qrImage? }
  *   - GET  /transaction/codi/qr/{idc}  -> { items: [{ id, status: PENDING|PAID, amount, datePaid? }], nextToken }
+ *   - POST /codi/pn                    -> 200 { transactionId (ULID), codiId } (push al celular;
+ *       https://docs.pey.mx/en/docs/api/create-push-notification/). Webhook: codi.pn.payment_received.
+ *   - GET  /transaction/{id}           -> { id, status: PENDING|PAID, amount, datePaid? } (para el push)
  */
 
 const PEY_API = "https://api.pey.mx";
@@ -66,4 +69,34 @@ export async function getQrTransactions(idc: string): Promise<PeyQrTransaction[]
     `/transaction/codi/qr/${encodeURIComponent(idc)}`,
   );
   return data.items ?? [];
+}
+
+/** Push CoDi: pey manda el cobro a la app del banco del celular `phoneNumber` (10 dígitos). */
+export function createCodiPush(input: {
+  amount: number;
+  phoneNumber: string;
+  concept: string;
+  numRef: string;
+  metadata: Record<string, string | number>;
+}): Promise<{ transactionId: string; codiId?: string }> {
+  const bankAccountId = process.env.PEY_BANK_ACCOUNT_ID?.trim();
+  return pey("/codi/pn", {
+    method: "POST",
+    body: JSON.stringify({
+      ...input,
+      expiration: QR_EXPIRATION_SECONDS,
+      ...(bankAccountId ? { bankAccountId } : {}),
+    }),
+  });
+}
+
+/**
+ * El push no tiene IDC: guardamos su transactionId (ULID, 26 caracteres) como
+ * pey_charge_id. El IDC de un QR mide 10, así que el largo los distingue.
+ * ponytail: evita una columna nueva en la tabla; si hay más métodos, mejor una columna `method`.
+ */
+export const isPushChargeId = (chargeId: string) => /^[0-9A-Z]{26}$/.test(chargeId);
+
+export function getTransaction(id: string): Promise<PeyQrTransaction> {
+  return pey<PeyQrTransaction>(`/transaction/${encodeURIComponent(id)}`);
 }

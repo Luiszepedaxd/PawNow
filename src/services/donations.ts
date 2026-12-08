@@ -64,7 +64,7 @@ export function parseDonationSnapshot(raw: unknown): DonationSnapshot {
       "La respuesta del API no es un objeto JSON.",
     );
   }
-  const { id, status, paymentUrl, qrImageUrl, expiresAt, amount } = raw;
+  const { id, status, paymentUrl, qrImageUrl, method, expiresAt, amount } = raw;
 
   if (typeof id !== "string" || id.trim() === "") {
     throw new DonationServiceError(
@@ -86,6 +86,7 @@ export function parseDonationSnapshot(raw: unknown): DonationSnapshot {
   if (typeof qrImageUrl === "string" && isSafeImageUrl(qrImageUrl)) {
     snapshot.qrImageUrl = qrImageUrl;
   }
+  if (method === "push") snapshot.method = "push";
   if (typeof expiresAt === "string" && !Number.isNaN(Date.parse(expiresAt))) {
     snapshot.expiresAt = expiresAt;
   }
@@ -125,6 +126,7 @@ export class HttpDonationService implements DonationService {
       amount: input.amountMxn,
     };
     if (input.sponsorName) body.sponsorName = input.sponsorName;
+    if (input.phoneNumber) body.phoneNumber = input.phoneNumber;
 
     const json = await this.request("/donations", {
       method: "POST",
@@ -133,10 +135,10 @@ export class HttpDonationService implements DonationService {
     });
     const snapshot = parseDonationSnapshot(json);
 
-    if (!snapshot.paymentUrl && !snapshot.qrImageUrl) {
+    if (!snapshot.paymentUrl && !snapshot.qrImageUrl && !snapshot.method) {
       throw new DonationServiceError(
         "invalid-response",
-        "El API no regresó ni paymentUrl ni qrImageUrl.",
+        "El API no regresó ni paymentUrl, qrImageUrl ni method.",
       );
     }
 

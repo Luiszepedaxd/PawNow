@@ -2,6 +2,7 @@
 
 import { useId, type FormEvent } from "react";
 import { SpinnerIcon } from "@/components/icons";
+import { RescuerSeal } from "@/components/rescuer/RescuerSeal";
 import { buttonStyles } from "@/components/ui/button-styles";
 import type { DonationFlow } from "@/hooks/useDonation";
 import { useDonationForm } from "@/hooks/useDonationForm";
@@ -24,6 +25,8 @@ export function DonateForm({ dog, flow }: DonateFormProps) {
   const baseId = useId();
   const amountErrorId = `${baseId}-amount-error`;
   const nameHintId = `${baseId}-name-hint`;
+  const phoneId = `${baseId}-phone`;
+  const phoneErrorId = `${baseId}-phone-error`;
   const creating = flow.phase === "creating";
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -125,6 +128,48 @@ export function DonateForm({ dog, flow }: DonateFormProps) {
         </p>
       </div>
 
+      <div>
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 font-bold">
+          <input
+            type="checkbox"
+            checked={form.push}
+            onChange={(event) => form.setPush(event.target.checked)}
+            disabled={creating}
+            className="size-5 accent-brand-600"
+          />
+          Mándame el cobro a mi celular
+        </label>
+        {form.push ? (
+          <div className="mt-2">
+            <label htmlFor={phoneId} className="mb-1.5 block font-bold">
+              Tu celular (10 dígitos)
+            </label>
+            <input
+              id={phoneId}
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel-national"
+              placeholder="55 1234 5678"
+              value={form.phone}
+              onChange={(event) => form.setPhone(event.target.value)}
+              disabled={creating}
+              aria-invalid={form.phoneError ? true : undefined}
+              aria-describedby={form.phoneError ? phoneErrorId : undefined}
+              className="min-h-12 w-full rounded-2xl bg-white px-4 py-2 text-lg font-bold ring-2 ring-cafe-900/20 placeholder:font-normal placeholder:text-cafe-600/70 focus:ring-brand-600"
+            />
+            {form.phoneError ? (
+              <p id={phoneErrorId} role="alert" className="mt-1.5 font-bold text-red-800">
+                {form.phoneError}
+              </p>
+            ) : (
+              <p className="mt-1.5 text-sm text-cafe-600">
+                Te llega una notificación de CoDi a la app de tu banco. Solo la usamos para mandarte ese cobro.
+              </p>
+            )}
+          </div>
+        ) : null}
+      </div>
+
       {flow.error ? (
         <p role="alert" className="rounded-2xl bg-red-50 p-4 font-bold text-red-900 ring-1 ring-red-300">
           {flow.error}
@@ -132,6 +177,7 @@ export function DonateForm({ dog, flow }: DonateFormProps) {
       ) : null}
 
       <div>
+        <RescuerSeal slug={dog.rescuerSlug} newTab className="mb-4" />
         <button
           type="submit"
           disabled={creating}
@@ -143,11 +189,15 @@ export function DonateForm({ dog, flow }: DonateFormProps) {
               Generando tu cobro…
             </>
           ) : (
-            <>Donar {form.amount !== null ? formatMxn(form.amount) : ""} con CoDi</>
+            <>
+              {form.push ? "Mandar cobro a mi celular por" : "Donar"}{" "}
+              {form.amount !== null ? formatMxn(form.amount) : ""}
+              {form.push ? "" : " con CoDi"}
+            </>
           )}
         </button>
         <p className="mt-3 text-center text-sm text-cafe-600">
-          Pagas desde la app de tu banco. El dinero llega directo a la rescatista, sin comisión.
+          Pagas desde la app de tu banco, sin comisión.
         </p>
       </div>
     </form>

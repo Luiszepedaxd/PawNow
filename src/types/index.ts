@@ -67,6 +67,8 @@ export interface CreateDonationInput {
   amountMxn: number;
   /** Nombre opcional del padrino (ya limpio). */
   sponsorName?: string;
+  /** Celular de 10 dígitos: si viene, el cobro se manda como push CoDi a su banco (en vez de QR). */
+  phoneNumber?: string;
 }
 
 /** Lo mínimo que regresa el API en cualquier respuesta de donación. */
@@ -77,6 +79,8 @@ export interface DonationSnapshot {
   paymentUrl?: string;
   /** Imagen del QR de CoDi: URL https o data URL de imagen. */
   qrImageUrl?: string;
+  /** "push": el cobro se mandó a la app del banco (no hay QR que mostrar). */
+  method?: "push";
   /** Fecha ISO en la que vence el cobro. */
   expiresAt?: string;
   amountMxn?: number;

@@ -51,10 +51,13 @@ export function PaymentStatus({
       </div>
 
       <div role="status" aria-live="polite">
-        <p className="font-display text-2xl font-semibold">Esperando tu pago…</p>
+        <p className="font-display text-2xl font-semibold">
+          {donation.method === "push" ? "Revisa tu app del banco y acepta el cobro" : "Esperando tu pago…"}
+        </p>
         <p className="mt-1 text-cafe-600">
+          {donation.method === "push" ? "Te mandamos el cobro CoDi a tu celular. " : null}
           Donativo de <strong className="text-cafe-900">{formatMxn(donation.amountMxn)}</strong>{" "}
-          para {dogName}. Apenas pagues, lo vemos aquí.
+          para {dogName}. Apenas {donation.method === "push" ? "aceptes" : "pagues"}, lo vemos aquí.
         </p>
         {connectionIssue ? (
           <p className="mt-3 rounded-2xl bg-brand-100 p-3 text-sm font-bold text-brand-700">
@@ -102,7 +105,7 @@ export function PaymentStatus({
         onClick={onCancel}
         className={buttonStyles("ghost", "md")}
       >
-        Cambiar monto o cancelar
+        {donation.method === "push" ? "¿No te llegó? Cancela y paga con QR" : "Cambiar monto o cancelar"}
       </button>
     </div>
   );

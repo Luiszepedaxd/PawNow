@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { applyPayment } from "@/lib/donations-server";
-import { isQrPayment, verifyPeyWebhook } from "@/lib/pey-webhook";
+import { isPnPayment, isQrPayment, verifyPeyWebhook } from "@/lib/pey-webhook";
 
 export const runtime = "nodejs";
 
@@ -17,12 +17,21 @@ export async function POST(request: Request) {
   const event = verifyPeyWebhook(raw, request.headers, secret);
   if (!event) return NextResponse.json({ error: "Firma inválida." }, { status: 400 });
 
-  // Otros eventos (codi.pn…, payment_link…, bank.account…) no nos interesan: 200 para que no reintente.
-  if (!isQrPayment(event)) return NextResponse.json({ ok: true, ignored: event.type });
+  // QR: la donación se liga por el IDC (codiQrId). Push: por su transactionId (el que regresó POST /codi/pn).
+  // Otros eventos (payment_link…, bank.account…) no nos interesan: 200 para que no reintente.
+  const pay = isQrPayment(event)
+    ? { chargeId: event.codiQrId, donationId: undefined }
+    : isPnPayment(event)
+      ? { chargeId: event.transactionId, donationId: event.metadata?.externalMetadata?.donationId }
+      : null;
+  if (!pay || !event.transactionId || !event.amount || !event.datePaid) {
+    return NextResponse.json({ ok: true, ignored: event.type });
+  }
 
   try {
     const known = await applyPayment({
-      chargeId: event.codiQrId,
+      chargeId: pay.chargeId,
+      ...(typeof pay.donationId === "string" ? { donationId: pay.donationId } : {}),
       transactionId: event.transactionId,
       amount: event.amount,
       datePaid: event.datePaid,

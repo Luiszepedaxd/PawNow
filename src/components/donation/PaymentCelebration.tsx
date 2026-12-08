@@ -28,7 +28,7 @@ export function PaymentCelebration({ dogName, donation, onDone }: PaymentCelebra
   const { reduced } = useMotionPrefs();
 
   const share = () => {
-    const url = buildWhatsAppShareUrl(buildDogShareMessage(dogName), window.location.href);
+    const url = buildWhatsAppShareUrl(buildDogShareMessage(dogName), `${window.location.origin}/lomitos/${donation.dogSlug}`);
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -96,7 +96,7 @@ export function PaymentCelebration({ dogName, donation, onDone }: PaymentCelebra
         <div className="flex flex-col gap-3">
           <button type="button" onClick={share} className={buttonStyles("secondary", "lg", "w-full")}>
             <WhatsAppIcon width={22} height={22} />
-            Contarle a mis amigos
+            Compártelo por WhatsApp
           </button>
           <button type="button" onClick={onDone} className={buttonStyles("primary", "lg", "w-full")}>
             Ver a {dogName}

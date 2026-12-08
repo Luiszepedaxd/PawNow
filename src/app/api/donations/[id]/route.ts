@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { applyPayment } from "@/lib/donations-server";
-import { QR_EXPIRATION_SECONDS, getQrTransactions } from "@/lib/pey";
+import { QR_EXPIRATION_SECONDS, getQrTransactions, getTransaction, isPushChargeId } from "@/lib/pey";
 import { sb } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -35,7 +35,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     // la vía principal; esto solo cubre que no esté registrado o que se retrase.
     if (row.status === "pending" && row.pey_charge_id && age > 20_000 && Math.random() < 0.2) {
       try {
-        const paid = (await getQrTransactions(row.pey_charge_id)).filter((t) => t.status === "PAID");
+        const txs = isPushChargeId(row.pey_charge_id)
+          ? [await getTransaction(row.pey_charge_id)]
+          : await getQrTransactions(row.pey_charge_id);
+        const paid = txs.filter((t) => t.status === "PAID");
         for (const t of paid) {
           await applyPayment({
             chargeId: row.pey_charge_id,

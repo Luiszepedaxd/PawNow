@@ -5,6 +5,7 @@ import { useState } from "react";
 import { DonateButton } from "@/components/donation/DonateButton";
 import { DonateModal } from "@/components/donation/DonateModal";
 import { ArrowLeftIcon } from "@/components/icons";
+import { RescuerSeal } from "@/components/rescuer/RescuerSeal";
 import { Transparency } from "@/components/transparency/Transparency";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Reveal } from "@/components/ui/Reveal";
@@ -112,6 +113,7 @@ export function DogProfile({ dog }: DogProfileProps) {
                   </p>
                 </>
               )}
+              <RescuerSeal slug={dog.rescuerSlug} className="mt-5" />
             </div>
           </Reveal>
         </aside>

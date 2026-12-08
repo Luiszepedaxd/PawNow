@@ -8,10 +8,13 @@ export function describeDonationError(error: unknown): string {
         return "No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo.";
       case "http":
         if (error.httpStatus === 400 || error.httpStatus === 422) {
-          return "Revisa el monto o el nombre e inténtalo otra vez.";
+          return "Revisa el monto, el nombre o tu número de celular e inténtalo otra vez.";
         }
         if (error.httpStatus === 429) {
           return "Muchos intentos seguidos. Espera un momentito y vuelve a intentar.";
+        }
+        if (error.httpStatus === 502) {
+          return "No pudimos generar el cobro. Si pediste el cobro a tu celular, revisa que ese número tenga CoDi activo, o paga con el QR.";
         }
         return "Algo falló de nuestro lado. Inténtalo de nuevo en un ratito.";
       case "invalid-response":

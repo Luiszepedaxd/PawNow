@@ -5,5 +5,5 @@ export function buildWhatsAppShareUrl(text: string, url: string): string {
 
 /** Mensaje que se precarga al compartir el perfil de un lomito. */
 export function buildDogShareMessage(dogName: string): string {
-  return `Ya soy padrino de ${dogName} en PawNow 🐾 ¿Te animas a apadrinar un lomito?`;
+  return `Acabo de apadrinar a ${dogName} en PawNow, mira cómo avanza su meta 🐶`;
 }

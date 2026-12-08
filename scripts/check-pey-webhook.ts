@@ -1,7 +1,8 @@
 // Chequeo: node scripts/check-pey-webhook.ts   (npm run check:webhook)
 import assert from "node:assert/strict";
 import { Webhook } from "standardwebhooks";
-import { isQrPayment, verifyPeyWebhook } from "../src/lib/pey-webhook.ts";
+import { isPnPayment, isQrPayment, verifyPeyWebhook } from "../src/lib/pey-webhook.ts";
+import { normalizePhone } from "../src/lib/phone.ts";
 
 const secret = "whsec_" + Buffer.from("secreto-de-prueba-pawnow").toString("base64");
 const raw = JSON.stringify({
@@ -24,4 +25,24 @@ assert.equal(verifyPeyWebhook(raw + " ", headers, secret), null, "cuerpo alterad
 assert.equal(verifyPeyWebhook(raw, headers, "whsec_" + Buffer.from("otro").toString("base64")), null, "secreto distinto");
 assert.equal(verifyPeyWebhook(raw, { ...headers, "webhook-signature": "v1,AAAA" }, secret), null, "firma falsa");
 assert.equal(isQrPayment({ type: "codi.qr.payment_received", amount: -1 }), false, "payload incompleto");
-console.log("OK: verificación de firma de pey");
+
+// Evento del push (codi.pn.payment_received): sin codiQrId, la liga es transactionId / metadata.externalMetadata.
+const pn = {
+  type: "codi.pn.payment_received",
+  amount: 20,
+  transactionId: "01M3QR5E7XHXMNZDEPFH3JAWS0",
+  datePaid: 1790724758,
+  metadata: { externalMetadata: { donationId: "d1" } },
+};
+const pnRaw = JSON.stringify(pn);
+const pnHeaders = { ...headers, "webhook-signature": new Webhook(secret).sign("msg_1", now, pnRaw) };
+const pnOk = verifyPeyWebhook(pnRaw, pnHeaders, secret);
+assert.ok(pnOk && isPnPayment(pnOk) && !isQrPayment(pnOk), "push válido");
+assert.equal(isPnPayment({ ...pn, amount: 0 }), false, "push sin monto");
+assert.equal(isPnPayment({ ...pn, type: "codi.qr.payment_received" }), false, "tipo distinto");
+
+// Celular: 10 dígitos (acepta +52, espacios y guiones).
+assert.equal(normalizePhone("55 1234-5678"), "5512345678");
+assert.equal(normalizePhone("+52 5512345678"), "5512345678");
+for (const bad of ["", "123", "551234567", "55123456789", "abcdefghij"]) assert.equal(normalizePhone(bad), null, bad);
+console.log("OK: verificación de firma de pey (QR y push) y celular");
