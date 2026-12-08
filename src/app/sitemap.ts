@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
   return [
     { url: base, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/demo`, changeFrequency: "monthly" as const, priority: 0.6 },
     ...rescuers.map((rescuer) => ({
       url: `${base}/rescatistas/${rescuer.slug}`,
       changeFrequency: "weekly" as const,

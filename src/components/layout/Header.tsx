@@ -4,6 +4,7 @@ import { buttonStyles } from "@/components/ui/button-styles";
 
 const NAV_LINKS = [
   { href: "/#que-es", label: "¿Qué es PawNow?" },
+  { href: "/demo", label: "Demo" },
   { href: "/#como-funciona", label: "Cómo funciona" },
   { href: "/#lomitos", label: "Lomitos" },
   { href: "/#por-que-codi", label: "Por qué CoDi" },
@@ -25,7 +26,7 @@ export function Header() {
           PawNow
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-1 xl:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -37,9 +38,14 @@ export function Header() {
           ))}
         </nav>
 
-        <Link href="/#lomitos" className={buttonStyles("primary", "md", "text-sm sm:text-base")}>
-          Apadrinar
-        </Link>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Link href="/demo" className={buttonStyles("ghost", "md", "text-sm sm:text-base xl:hidden")}>
+            Demo
+          </Link>
+          <Link href="/#lomitos" className={buttonStyles("primary", "md", "text-sm sm:text-base")}>
+            Apadrinar
+          </Link>
+        </div>
       </div>
     </header>
   );

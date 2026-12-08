@@ -27,6 +27,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link className="hover:text-white hover:underline" href="/demo">
+                  Demo
+                </Link>
+              </li>
+              <li>
                 <Link className="hover:text-white hover:underline" href="/#como-funciona">
                   Cómo funciona
                 </Link>
